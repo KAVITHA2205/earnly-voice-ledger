@@ -1,0 +1,13 @@
+services:
+  earnly:
+    build: .
+    ports:
+      - "8501:8501"
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - earnly_data:/app/data
+
+volumes:
+  earnly_data:
