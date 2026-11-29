@@ -507,12 +507,7 @@ def generate_tts_bytes(message: str, lang_name: str) -> Optional[bytes]:
         return None
 
 
-
-
-def generate_pdf_bytes(worker_name: str, rows: list, totals: dict) -> bytes:
-    if not FPDF_AVAILABLE:
-        return f"Earnly Wage Statement - {worker_name} | Remaining: Rs.{totals['remaining']}".encode()
-    pdf = FPDF()def build_spoken_summary(entry: dict, totals: dict, lang: str) -> str:
+def build_spoken_summary(entry: dict, totals: dict, lang: str) -> str:
     earned = int(entry["agreed_wage"] + entry["overtime_pay"])
     adv = int(entry["advance_amount"])
     rem = int(totals["remaining"])
@@ -531,6 +526,11 @@ def generate_pdf_bytes(worker_name: str, rows: list, totals: dict) -> bytes:
         f"Your ₹{adv} advance has been recorded. Your remaining payable balance is ₹{rem}."
     )
 
+
+def generate_pdf_bytes(worker_name: str, rows: list, totals: dict) -> bytes:
+    if not FPDF_AVAILABLE:
+        return f"Earnly Wage Statement - {worker_name} | Remaining: Rs.{totals['remaining']}".encode()
+    pdf = FPDF()
     pdf.add_page()
     pdf.set_font("Helvetica", "B", 16)
     pdf.cell(0, 10, "EARNLY - Personal Work & Wage Statement", ln=True)
