@@ -506,30 +506,31 @@ def generate_tts_bytes(message: str, lang_name: str) -> Optional[bytes]:
     except Exception:
         return None
 
-def build_spoken_summary(entry: dict, totals: dict, lang: str) -> str:
+
+
+
+def generate_pdf_bytes(worker_name: str, rows: list, totals: dict) -> bytes:
+    if not FPDF_AVAILABLE:
+        return f"Earnly Wage Statement - {worker_name} | Remaining: Rs.{totals['remaining']}".encode()
+    pdf = FPDF()def build_spoken_summary(entry: dict, totals: dict, lang: str) -> str:
     earned = int(entry["agreed_wage"] + entry["overtime_pay"])
     adv = int(entry["advance_amount"])
     rem = int(totals["remaining"])
     if lang == "Tamil":
         return (
-            f"Pathivu seiyappattathu: {entry['worksite']} thalathil {earned} rubai sambalam, "
-            f"{adv} rubai advance. Ungal meethi vara vendiya thogai {rem} rubai."
+            f"பதிவு செய்யப்பட்டது. {entry['worksite']} தளத்தில் {earned} ரூபாய் சம்பளம், "
+            f"{adv} ரூபாய் அட்வான்ஸ். உங்கள் மீதி வரவேண்டிய தொகை {rem} ரூபாய்."
         )
     if lang == "Hindi":
         return (
-            f"Darj ho gaya: {entry['worksite']} par {earned} rupaye kamai, "
-            f"{adv} rupaye advance. Aapka baaki bacha hua hisaab {rem} rupaye hai."
+            f"दर्ज हो गया है। {entry['worksite']} पर {earned} रुपये कमाई, "
+            f"और {adv} रुपये एडवांस। आपकी बाकी बची मजदूरी {rem} रुपये है।"
         )
     return (
         f"Recorded: ₹{earned} earned at {entry['worksite']}. "
         f"Your ₹{adv} advance has been recorded. Your remaining payable balance is ₹{rem}."
     )
 
-
-def generate_pdf_bytes(worker_name: str, rows: list, totals: dict) -> bytes:
-    if not FPDF_AVAILABLE:
-        return f"Earnly Wage Statement - {worker_name} | Remaining: Rs.{totals['remaining']}".encode()
-    pdf = FPDF()
     pdf.add_page()
     pdf.set_font("Helvetica", "B", 16)
     pdf.cell(0, 10, "EARNLY - Personal Work & Wage Statement", ln=True)
@@ -620,10 +621,11 @@ st.caption(
 )
 
 welcome_msgs = {
-    "Tamil": "Vanakkam! Mic button-ai azhuthi ungal indraya sambalam matrum advance vivarangalai sollungal.",
-    "Hindi": "Namaste! Mic button dabakar aaj ki kamai aur advance ki jaankari boliye.",
+    "Tamil": "வணக்கம்! மைக் பட்டனை அழுத்தி உங்கள் இன்றைய சம்பளம் மற்றும் அட்வான்ஸ் விவரங்களைச் சொல்லுங்கள்.",
+    "Hindi": "नमस्ते! माइक बटन दबाकर आज की कमाई और एडवांस की जानकारी बोलिए।",
     "English": "Welcome to Earnly! Tap the microphone and speak today's work hours, wage, and any advance.",
 }
+
 if st.button("🔊 Play Welcome Guide"):
     audio_b = generate_tts_bytes(welcome_msgs[ui_lang], ui_lang)
     if audio_b:
