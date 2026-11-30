@@ -2,7 +2,9 @@
 
 **Theme:** Livelihoods and Small Business  
 **Team Members:** Kavin P, Kavitha S  
-**Live Prototype:** https://streamlit.app  
+**Live Prototype:** https://earnly-voice-ledger.streamlit.app/
+
+
 
 Earnly is a voice-first personal work and wage ledger built for India's informal daily-wage workers. Workers speak shifts, overtime, cash advances, and settlements in **Tamil, Hindi, or English** (including code-mixed Tanglish/Hinglish) using one large microphone button, verify extracted fields through an explicit confirmation gate, hear their updated payable balance spoken aloud like a UPI soundbox, and generate English PDF statements plus native Tamil/Hindi WhatsApp settlement slips.
 
@@ -12,7 +14,7 @@ Earnly is a voice-first personal work and wage ledger built for India's informal
 
 1. Clone this repository:
    ```bash
-   git clone https://github.com
+   git clone https://github.com/KAVITHA2205/earnly-voice-ledger.git
    cd earnly-voice-ledger
    ```
 2. Start the application with Docker Compose (no `.env` file or secret API keys required):
